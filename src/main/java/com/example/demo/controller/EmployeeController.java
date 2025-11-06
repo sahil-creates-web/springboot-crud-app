@@ -8,6 +8,8 @@ import com.example.demo.service.EmployeeService;
 
 import java.util.List;
 
+import javax.validation.Valid;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.transaction.annotation.Transactional;
@@ -18,7 +20,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
-
 @RestController
 @RequestMapping("/employee")
 public class EmployeeController {
@@ -28,31 +29,31 @@ public class EmployeeController {
 		super();
 		this.employeeService = employeeService;
 	}
-	
+
 	@GetMapping("/all")
 	public ResponseEntity<List<Employee>> getAllEmployee() {
 		List<Employee> employees = employeeService.findAllEmployees();
 		return new ResponseEntity<>(employees, HttpStatus.OK);
 	}
-	
+
 	@GetMapping("/find/{id}")
 	public ResponseEntity<Employee> getAllEmployeebyId(@PathVariable("id") Long id) {
 		Employee employee = employeeService.findEmployeeById(id);
 		return new ResponseEntity<>(employee, HttpStatus.OK);
 	}
-	
+
 	@PostMapping("/add")
-	public ResponseEntity<Employee> addEmployee(@RequestBody Employee employee) {
+	public ResponseEntity<Employee> addEmployee(@Valid @RequestBody Employee employee) {
 		Employee newEmployee = employeeService.addEmployee(employee);
 		return new ResponseEntity<>(newEmployee, HttpStatus.CREATED);
 	}
-	
+
 	@PutMapping("/update")
-	public ResponseEntity<Employee> updateEmployeeById(@RequestBody Employee employee) {
+	public ResponseEntity<Employee> updateEmployeeById(@Valid @RequestBody Employee employee) {
 		Employee updateEmployee = employeeService.updateEmployee(employee);
 		return new ResponseEntity<>(updateEmployee, HttpStatus.OK);
 	}
-	
+
 	@Transactional
 	@DeleteMapping("/delete/{id}")
 	public ResponseEntity<?> deleteEmployee(@PathVariable("id") Long id) {
