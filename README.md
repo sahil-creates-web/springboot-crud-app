@@ -2,86 +2,50 @@
 
 A backend service built with **Spring Boot** that enables full Employee CRUD (Create, Read, Update, Delete) operations. This project demonstrates clean RESTful API design, layered architecture, service abstraction, and seamless database integration using JPA.
 
-This project can serve as a foundation for HR systems, employee directory dashboards, or enterprise internal tooling.
-
 ---
 
-## ✅ Features
+## 🧩 Validation & Data Integrity
 
-* Add, update, delete, and retrieve employees
-* Auto‑generated **unique employee code** using UUID
-* Clean separation of concerns:
+This project enforces data correctness using `javax.validation` annotations. Any invalid input triggers clean JSON error messages handled globally.
 
-  * **Controller** → API Endpoints
-  * **Service** → Business Logic
-  * **Repository** → Database Operations
-* Uses **MariaDB** / **MySQL** with automatic schema update
-* Custom exception handling for missing employees
+Example Employee field validation:
 
----
+```java
+@NotBlank(message = "Name cannot be empty")
+@Size(min = 2, max = 50, message = "Name must be between 2 and 50 characters")
+private String name;
 
-## 🧱 Tech Stack
-
-| Layer      | Technology                            |
-| ---------- | ------------------------------------- |
-| Language   | Java 8+                              |
-| Framework  | Spring Boot (Web, JPA)    |
-| Database   | MariaDB (configurable to MySQL or H2) |
-| ORM        | Hibernate                             |
-| Build Tool | Maven                                 |
-
----
-
-## 📦 Project Structure
-
-```
-src/main/java/com/example/demo/
-│
-├── controller/
-│   └── EmployeeController.java     # REST API entrypoints
-│
-├── service/
-│   └── EmployeeService.java        # Business logic + UUID assignment
-│
-├── repo/
-│   └── EmployeeRepo.java           # JPA Repository interface
-│
-├── model/
-│   └── Employee.java               # Employee Entity
-│
-└── exception/
-    └── UserNotFoundException.java  # Custom error for missing employees
+@NotBlank(message = "Email cannot be empty")
+@Email(message = "Please enter a valid email address")
+private String email;
 ```
 
----
+### Global Exception Handling
 
-## 🔌 REST Endpoints
-
-| Method | Endpoint                | Description                   |
-| ------ | ----------------------- | ----------------------------- |
-| GET    | `/employee/all`         | Retrieve all employees        |
-| GET    | `/employee/find/{id}`   | Retrieve employee by ID       |
-| POST   | `/employee/add`         | Create a new employee record  |
-| PUT    | `/employee/update`      | Update existing employee data |
-| DELETE | `/employee/delete/{id}` | Delete employee by ID         |
+All validation and runtime exceptions are centralized using `@RestControllerAdvice`, producing clear and consistent error responses.
 
 ---
 
-## 🗄️ Database Configuration (`application.properties`)
+## 📘 Swagger API Documentation
 
-```properties
-spring.datasource.url=jdbc:mariadb://localhost:3306/employeeManager
-spring.datasource.username=root
-spring.datasource.password=root
-spring.jpa.hibernate.ddl-auto=update
-spring.jpa.show-sql=true
+This project includes **Swagger UI (OpenAPI)** for interactive API testing.
+
+### Access Swagger UI
+
+```
+http://localhost:8080/swagger-ui.html
 ```
 
-You may switch to **H2** in-memory DB for quick testing.
+### API Metadata Configured in `OpenApiConfig`
+
+* API Title
+* Description
+* Version
+* Developer Contact
 
 ---
 
-## ▶️ How to Run
+## 🛠️ How to Run
 
 ### 1. Clone the repository
 
